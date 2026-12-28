@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'">
+<title>Snowline | Winter ride planner</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="planner.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"><path id="arm" d="M24 3V45M17 9l7 7 7-7M17 39l7-7 7 7"/><use href="#arm" transform="rotate(60 24 24)"/><use href="#arm" transform="rotate(120 24 24)"/></g></svg>Snowline</div><span>Winter rides for cancer appointments · Fictional example</span><button id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3H18V9M6 17H2V9H22V17H18M6 14H18V22H6Z"/></svg>Print call sheet</button></div></header>
+<main>
+<div class="top"><h1>Round trip to the clinic</h1><nav aria-label="Weekly visit"><button>Week 1</button><button>Week 2</button><button>Week 3</button></nav></div>
+<div class="paper">
+<div class="panorama"><img src="snow.svg" alt=""></div>
+<ol id="times" aria-label="Ride timetable"></ol>
+<div class="summary"><span id="math"></span><button class="link" id="edit">Edit visit &amp; helpers</button></div>
+</div>
+<div class="work">
+<section aria-label="Possible rides">
+<div role="status" id="outcome"></div>
+<div class="pairs" id="pairs"></div>
+<p id="backup"></p>
+</section>
+<section class="storm">
+<h2>What if a ride falls through?</h2>
+<p>Choose who cancels. Try closing a route too.</p>
+<fieldset><legend>Unavailable helpers</legend><div id="away"></div></fieldset>
+<fieldset><legend>Blocked routes</legend><div id="closed"></div></fieldset>
+<button id="restore" class="link">Clear disruptions</button>
+</section>
+</div>
+<section class="availability"><h2>Who can cover each leg?</h2><p id="rule"></p>
+<table><thead><tr><th>Helper</th><th>Availability</th><th>To clinic</th><th>Home</th><th>If they cancel</th></tr></thead><tbody id="helpers"></tbody></table>
+</section>
+<details><summary>How the plan works</summary>
+<p>Each week is independent. Travel time includes the same snow delay each way on both routes. Everyone is already at the pickup point when their leg starts. The outbound ride arrives exactly 15 minutes before the appointment.</p>
+<p>A return helper must be available from the earliest pickup through the latest pickup plus the drive home. A helper covering both rides stays near the clinic in between. Seats exclude the driver. A closed route affects both directions. Helpers cannot switch routes in this model.</p>
+<p>Pairs are ordered by role, first to the clinic and then home. Different pairs can share a driver. An independent backup uses neither driver from the selected pair. Availability is a planning assumption. Call to confirm each leg. There are no bookings, live road reports or medical recommendations.</p>
+</details>
+<footer><span>Fictional rehearsal only. No names or contact details needed. Changes stay in this tab until reload.</span><button class="link" id="reset">Reset all weeks</button></footer>
+</main>
+<dialog id="editor" aria-labelledby="editTitle"><form id="form" autocomplete="off">
+<div class="row"><h2 id="editTitle">Edit visit</h2><button id="cancel" type="button" class="link">Cancel</button></div>
+<p>Use fictional times only. Each trip fits within one day.</p>
+<div class="fields">
+<label>Appointment<input required type="time" name="at"></label>
+<label>Passenger seats<input required type="number" min="1" max="8" name="seats"></label>
+<label>Drive each way (min)<input required type="number" min="1" max="240" name="travel"></label>
+<label>Snow delay (min)<input required type="number" min="0" max="240" name="delay"></label>
+<label>Earliest pickup<input required type="time" name="early"></label>
+<label>Latest pickup<input required type="time" name="late"></label>
+</div>
+<div id="roster"></div>
+<label class="copy"><input type="checkbox" id="copy"> Replace times and helpers in all three weeks. Keep each week’s disruptions.</label>
+<p role="alert" id="error"></p>
+<button id="apply">Save changes</button>
+</form></dialog>
+<article id="sheet"></article>
+</body></html>
